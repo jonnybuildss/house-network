@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build output
+.next/
+out/
+dist/
+build/
+apps/web/out/
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/binaries/
+apps/desktop/src-tauri/gen/
+services/monitor/bin/
+services/monitor/monitor
+*.tsbuildinfo
+next-env.d.ts
+
+# Local environment and secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+.house-network/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+backups/
+
+# Runtime and logs
+*.log
+npm-debug.log*
+.pids/
+.tmp/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+
+# Local tooling caches
+.eslintcache
+.turbo/

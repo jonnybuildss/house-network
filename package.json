@@ -1,0 +1,28 @@
+{
+  "name": "house-network",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first residential network monitoring, security, and diagnostics command center.",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/start.mjs",
+    "desktop:dev": "node scripts/desktop.mjs dev",
+    "desktop:build": "node scripts/desktop.mjs build",
+    "typecheck": "npm run typecheck --workspace @house-network/web",
+    "lint": "node scripts/lint.mjs",
+    "test": "node scripts/test.mjs",
+    "format": "prettier --write \"apps/web/src/**/*.{ts,tsx,css}\" \"scripts/**/*.mjs\" \"docs/**/*.md\" \"*.md\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.0",
+    "prettier": "^3.6.2"
+  }
+}

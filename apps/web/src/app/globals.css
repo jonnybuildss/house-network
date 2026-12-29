@@ -1,0 +1,364 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/*
+ * House Network design tokens.
+ * Change these variables to re-theme the whole application.
+ */
+:root {
+  --radius: 0.25rem;
+
+  /* Core palette */
+  --background: #090c10;
+  --surface: #0d1117;
+  --card: #11171e;
+  --elevated: #161d26;
+  --border: #26313b;
+  --foreground: #e6edf3;
+  --muted-foreground: #8c9aa8;
+  --subtle-foreground: #687784;
+  --success: #10b981;
+  --warning: #eab34d;
+  --destructive: #ef4444;
+  --info: #22b9ed;
+
+  /* Accent (overridable with [data-accent]) */
+  --primary: #00e6a0;
+  --primary-foreground: #04110c;
+  --accent-2: #22b9ed;
+
+  /* shadcn/ui semantic tokens */
+  --secondary: #161d26;
+  --secondary-foreground: #e6edf3;
+  --accent: #1a222c;
+  --accent-foreground: #e6edf3;
+  --popover: #11171e;
+  --popover-foreground: #e6edf3;
+  --input: #26313b;
+  --ring: var(--primary);
+  --muted: #141b23;
+  --destructive-foreground: #ffffff;
+
+  --sidebar: #0b0f14;
+  --sidebar-foreground: #a9b6c3;
+  --sidebar-accent: #141c25;
+  --sidebar-border: #1b242d;
+
+  --chart-grid: #1c2630;
+  --chart-download: var(--primary);
+  --chart-upload: var(--accent-2);
+  --chart-3: #eab34d;
+  --chart-4: #a78bfa;
+  --chart-5: #ef4444;
+  --chart-6: #f472b6;
+
+  --grid-dot: rgba(140, 154, 168, 0.09);
+
+  color-scheme: dark;
+}
+
+[data-accent='cyan'] {
+  --primary: #22b9ed;
+  --primary-foreground: #04121a;
+  --accent-2: #00e6a0;
+}
+[data-accent='amber'] {
+  --primary: #eab34d;
+  --primary-foreground: #1a1203;
+  --accent-2: #22b9ed;
+}
+[data-accent='magenta'] {
+  --primary: #ff4d8d;
+  --primary-foreground: #1a0309;
+  --accent-2: #22b9ed;
+}
+[data-accent='violet'] {
+  --primary: #a78bfa;
+  --primary-foreground: #10081f;
+  --accent-2: #22b9ed;
+}
+
+/* Optional light theme (dark remains the default). */
+html[data-theme='light'] {
+  --background: #eef2f6;
+  --surface: #f7f9fb;
+  --card: #ffffff;
+  --elevated: #f1f5f9;
+  --border: #cbd5e1;
+  --foreground: #0b1220;
+  --muted-foreground: #4b5b6d;
+  --subtle-foreground: #6b7c8f;
+  --secondary: #eef2f6;
+  --secondary-foreground: #0b1220;
+  --accent: #e2e8f0;
+  --accent-foreground: #0b1220;
+  --popover: #ffffff;
+  --popover-foreground: #0b1220;
+  --input: #cbd5e1;
+  --muted: #eef2f6;
+  --sidebar: #e7edf3;
+  --sidebar-foreground: #2a3a4d;
+  --sidebar-accent: #d9e2ec;
+  --sidebar-border: #cbd5e1;
+  --chart-grid: #d8e0e8;
+  color-scheme: light;
+}
+
+[data-density='comfortable'] {
+  --density-scale: 1.08;
+}
+[data-density='compact'] {
+  --density-scale: 0.94;
+}
+
+@theme inline {
+  --font-sans:
+    var(--font-geist), 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:
+    var(--font-jetbrains), 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas,
+    monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-elevated: var(--elevated);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-2: var(--accent-2);
+  --color-info: var(--info);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-chart-1: var(--chart-download);
+  --color-chart-2: var(--chart-upload);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 13px;
+    line-height: 1.35;
+    font-feature-settings: 'tnum' 0;
+  }
+
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--ring);
+    outline-offset: 1px;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    opacity: 0.4;
+  }
+}
+
+@layer utilities {
+  .font-technical {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hn-grid-bg {
+    background-image:
+      linear-gradient(to right, var(--grid-dot) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-dot) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .hn-panel {
+    @apply bg-card border border-border rounded-[var(--radius)];
+  }
+
+  .hn-label {
+    @apply text-[10px] font-medium uppercase tracking-[0.12em] text-subtle;
+  }
+
+  .hn-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .hn-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .hn-scroll::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+  }
+
+  .hn-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .hn-clip {
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  }
+
+  .hn-scanline {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(255, 255, 255, 0.012) 3px,
+      rgba(255, 255, 255, 0.012) 4px
+    );
+  }
+}
+
+/* Live status pulse (disabled when the user prefers reduced motion). */
+@keyframes hn-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+}
+
+.hn-live-dot {
+  animation: hn-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes hn-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.hn-flow-edge path {
+  stroke-dasharray: 4 4;
+  animation: hn-dash 0.9s linear infinite;
+}
+
+/* React Flow theme overrides */
+.react-flow {
+  --xy-background-color: var(--background);
+  --xy-edge-stroke: var(--border);
+  --xy-edge-stroke-selected: var(--primary);
+  --xy-connectionline-stroke: var(--primary);
+  --xy-minimap-background-color: var(--card);
+  --xy-minimap-mask-background-color: rgba(9, 12, 16, 0.72);
+  --xy-controls-button-background-color: var(--card);
+  --xy-controls-button-background-color-hover: var(--elevated);
+  --xy-controls-button-color: var(--foreground);
+  --xy-controls-button-border-color: var(--border);
+  --xy-attribution-background-color: transparent;
+}
+
+.react-flow__node {
+  font-family: var(--font-sans);
+}
+
+.react-flow__controls {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.react-flow__controls-button {
+  border-bottom: 1px solid var(--border);
+  width: 26px;
+  height: 26px;
+}
+
+.react-flow__minimap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-reduced-motion='true'] *,
+html[data-reduced-motion='true'] *::before,
+html[data-reduced-motion='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media print {
+  html,
+  body {
+    overflow: visible;
+    height: auto;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-scroll {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+}
