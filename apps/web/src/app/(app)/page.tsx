@@ -156,8 +156,8 @@ function OverviewBody({
         <Metric label="Security alerts" value={formatCount(counts.activeAlerts)} sub={`${counts.openFindings} open findings`} icon={ShieldAlert} tone={counts.activeAlerts > 0 || counts.openFindings > 0 ? 'warning' : 'success'} />
       </div>
       <div className="grid shrink-0 grid-cols-4 gap-2 md:grid-cols-7">
-        <Metric label="Download now" value={formatBps(totals.rxBps, unit)} sub={monitoring.paused ? 'monitoring paused' : 'incoming · measured'} icon={ArrowDownToLine} tone="success" hint="Incoming throughput measured by the operating system on monitored interfaces of this computer. Not a speed-test result or link capacity." />
-        <Metric label="Upload now" value={formatBps(totals.txBps, unit)} sub={monitoring.paused ? 'monitoring paused' : 'outgoing · measured'} icon={ArrowUpFromLine} tone="info" />
+        <Metric label="Traffic in now" value={formatBps(totals.rxBps, unit)} sub={monitoring.paused ? 'monitoring paused' : 'live · not a speed test'} icon={ArrowDownToLine} tone="success" hint="Live traffic arriving at this computer's monitored interfaces right now. This is not an internet speed test — use Diagnostics → Speed test for that." />
+        <Metric label="Traffic out now" value={formatBps(totals.txBps, unit)} sub={monitoring.paused ? 'monitoring paused' : 'live · not a speed test'} icon={ArrowUpFromLine} tone="info" hint="Live traffic leaving this computer's monitored interfaces right now. This is not an internet speed test — use Diagnostics → Speed test for that." />
         <Metric label="Latency" value={health.latencyMs !== null ? formatMs(health.latencyMs) : 'Unavailable'} sub={health.checked ? 'to 1.1.1.1 via ICMP' : 'waiting for check'} icon={Timer} tone={health.latencyMs !== null && health.latencyMs > 150 ? 'warning' : 'default'} />
         <Metric label="Packet loss" value={health.packetLossPct !== null ? formatPct(health.packetLossPct) : 'Unavailable'} sub={health.checked ? 'recent health checks' : 'waiting for check'} icon={TrendingDown} tone={health.packetLossPct !== null && health.packetLossPct > 5 ? 'destructive' : 'default'} />
         <Metric label="Network uptime" value={formatDuration(monitoring.uptimeSec)} sub={`${health.outages} outages observed`} icon={Clock} />
@@ -183,11 +183,11 @@ function OverviewBody({
         >
           <div className="flex shrink-0 items-baseline gap-5">
             <div>
-              <div className="hn-label">Download</div>
+              <div className="hn-label">Download now</div>
               <div className="font-technical text-lg font-semibold leading-tight text-primary">{formatBps(totals.rxBps, unit, 2)}</div>
             </div>
             <div>
-              <div className="hn-label">Upload</div>
+              <div className="hn-label">Upload now</div>
               <div className="font-technical text-lg font-semibold leading-tight text-accent-2">{formatBps(totals.txBps, unit, 2)}</div>
             </div>
             <div className="ml-auto hidden text-right sm:block">
