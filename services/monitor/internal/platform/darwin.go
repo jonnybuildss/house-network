@@ -43,10 +43,17 @@ func DefaultRoute() Route {
 	if err != nil {
 		return Route{}
 	}
-	for _, line := range strings.Split(out.Stdout, "\n") {
+	return parseDefaultRoute(out.Stdout)
+}
+
+// parseDefaultRoute extracts the gateway and interface from netstat output.
+// Example line: "default            192.168.1.254      UGScg                 en0".
+// The interface name is the last column (the column before it is the flags).
+func parseDefaultRoute(output string) Route {
+	for _, line := range strings.Split(output, "\n") {
 		fields := strings.Fields(line)
 		if len(fields) >= 4 && fields[0] == "default" && isIPv4(fields[1]) {
-			return Route{Gateway: fields[1], Interface: fields[len(fields)-2]}
+			return Route{Gateway: fields[1], Interface: fields[len(fields)-1]}
 		}
 	}
 	return Route{}
